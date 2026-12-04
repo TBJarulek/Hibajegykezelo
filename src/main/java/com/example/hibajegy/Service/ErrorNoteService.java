@@ -4,7 +4,9 @@ import com.example.hibajegy.Entity.Category;
 import com.example.hibajegy.Entity.ErrorNote;
 import com.example.hibajegy.Entity.State;
 import com.example.hibajegy.Repository.ErrorNoteRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -44,7 +46,8 @@ public class ErrorNoteService {
 
     public ErrorNote updateErrorNoteById(Integer id) {
 
-        ErrorNote errorNote = this.errorNoteRepository.findById(id).get();
+        ErrorNote errorNote = this.errorNoteRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "ErrorNote not found with id: " + id)); //Handling non-existing id exception
 
         if (errorNote.getState().getName().equals("ÚJ")) {
 
