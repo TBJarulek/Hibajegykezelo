@@ -36,6 +36,12 @@ public class ErrorNote {
         this.state = state;
     }
 
+    public ErrorNote(String location, String description, Category category) { //Used in the POST method during data transfer from the controller to the service
+        this.location = location;
+        this.description = description;
+        this.category = category;
+    }
+
     public Integer getId() {
         return id;
     }

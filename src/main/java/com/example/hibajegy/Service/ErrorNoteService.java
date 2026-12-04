@@ -1,5 +1,6 @@
 package com.example.hibajegy.Service;
 
+import com.example.hibajegy.Entity.Category;
 import com.example.hibajegy.Entity.ErrorNote;
 import com.example.hibajegy.Entity.State;
 import com.example.hibajegy.Repository.ErrorNoteRepository;
@@ -24,7 +25,20 @@ public class ErrorNoteService {
 
     public ErrorNote createErrorNote(ErrorNote errorNote) {
 
-        return this.errorNoteRepository.save(new ErrorNote(errorNote.getLocation(), errorNote.getDescription(), errorNote.getCategory(), new State("ÚJ")));
+        if (errorNote == null) {
+            throw new IllegalArgumentException("ErrorNote must not be null");
+        }
+        if (!(errorNote.getLocation() instanceof String location)) {
+            throw new IllegalArgumentException("Location must be a String");
+        }
+        if (!(errorNote.getDescription() instanceof String description)) {
+            throw new IllegalArgumentException("Description must be a String");
+        }
+        if (!(errorNote.getCategory() instanceof Category category)) { // replace Category with your actual type
+            throw new IllegalArgumentException("Category has an invalid type");
+        }
+
+        return this.errorNoteRepository.save(new ErrorNote(location, description, category, new State("ÚJ")));
 
     }
 
