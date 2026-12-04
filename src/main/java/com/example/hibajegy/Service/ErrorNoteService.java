@@ -1,0 +1,56 @@
+package com.example.hibajegy.Service;
+
+import com.example.hibajegy.Entity.ErrorNote;
+import com.example.hibajegy.Entity.State;
+import com.example.hibajegy.Repository.ErrorNoteRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ErrorNoteService {
+
+    ErrorNoteRepository errorNoteRepository;
+
+    public ErrorNoteService(ErrorNoteRepository errorNoteRepository) {
+        this.errorNoteRepository = errorNoteRepository;
+    }
+
+    public List<ErrorNote> getErrorNotes() {
+
+        return this.errorNoteRepository.findAll();
+
+    }
+
+    public ErrorNote createErrorNote(ErrorNote errorNote) {
+
+        return this.errorNoteRepository.save(new ErrorNote(errorNote.getLocation(), errorNote.getDescription(), errorNote.getCategory(), new State("ÚJ")));
+
+    }
+
+    public ErrorNote updateErrorNoteById(Integer id) {
+
+        ErrorNote errorNote = this.errorNoteRepository.findById(id).get();
+
+        if (errorNote.getState().getName().equals("ÚJ")) {
+
+            errorNote.setState(new State("FOLYAMATBAN"));
+
+        } else if (errorNote.getState().getName().equals("FOLYAMATBAN")) {
+
+            errorNote.setState(new State("MEGOLDVA"));
+
+        } else if (errorNote.getState().getName().equals("MEGOLDVA")) {
+
+            System.out.println("Selected ErrorNote(id:" + id + ") is already in final state");
+
+        } else {
+
+            throw new RuntimeException();
+
+        }
+
+        return this.errorNoteRepository.save(errorNote);
+
+    }
+}
