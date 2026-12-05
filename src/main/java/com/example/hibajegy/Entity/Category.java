@@ -3,6 +3,7 @@ package com.example.hibajegy.Entity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.NotBlank;
 
 import java.util.List;
 
@@ -10,6 +11,7 @@ import java.util.List;
 public class Category {
 
     @Id
+    @NotBlank(message = "Category name must not be blank")
     private String name;
 
     @OneToMany(mappedBy = "category")

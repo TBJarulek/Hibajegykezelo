@@ -1,7 +1,9 @@
 package com.example.hibajegy.Controller;
 
+import com.example.hibajegy.DTO.CreateErrorNoteRequest;
 import com.example.hibajegy.Entity.ErrorNote;
 import com.example.hibajegy.Service.ErrorNoteService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,9 +25,9 @@ public class ErrorNoteController {
     }
 
     @PostMapping("/api/hibajegyek")
-    public ErrorNote createErrorNote(@RequestBody ErrorNote errorNote) {
+    public ErrorNote createErrorNote(@Valid @RequestBody CreateErrorNoteRequest createErrorNoteRequest) {
 
-        return this.errorNoteService.createErrorNote(errorNote);
+        return this.errorNoteService.createErrorNote(createErrorNoteRequest);
 
     }
 
