@@ -356,7 +356,8 @@ footer {
 
 .footer-inner {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
     flex-wrap: wrap;
     gap: 0.75rem;
