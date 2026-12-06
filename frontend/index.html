@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hibajegyek – Iskolai Informatikai Hibajegykezelő</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="container navbar" aria-label="Fő navigáció">
+            <a href="index.html" class="nav-btn active">Hibajegyek listája</a>
+
+            <h1 class="brand-title">Iskolai Hibajegykezelő</h1>
+
+            <a href="hibaFelvetel.html" class="nav-btn">+ Új hiba felvétele</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div id="uzenet-doboz" class="alert hidden" role="alert"></div>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Bejelentett hibajegyek</h2>
+                <div class="filter-box">
+                    <label for="allapot-szuro">Állapot:</label>
+                    <select id="allapot-szuro">
+                        <option value="OSSZES">Összes</option>
+                        <option value="UJ">UJ</option>
+                        <option value="FOLYAMATBAN">FOLYAMATBAN</option>
+                        <option value="MEGOLDVA">MEGOLDVA</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Helyszín</th>
+                            <th>Kategória</th>
+                            <th>Leírás</th>
+                            <th>Állapot</th>
+                            <th>Művelet</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hibajegyek-lista"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <span>13.C IKT Projektmunka II. — Iskolai informatikai hibajegykezelő</span>
+            <span>Spring Boot + HTML / CSS / JS</span>
+        </div>
+    </footer>
+</body>
+</html>
