@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 public class CategoryConfiguration {
 
     @Bean
-    CommandLineRunner initDatabase(CategoryRepository categoryRepository) {
+    CommandLineRunner initCategories(CategoryRepository categoryRepository) {
 
         return args -> {
 

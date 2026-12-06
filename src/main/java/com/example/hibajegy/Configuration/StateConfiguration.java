@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 public class StateConfiguration {
 
     @Bean
-    CommandLineRunner initDatabase(StateRepository stateRepository) {
+    CommandLineRunner initStates(StateRepository stateRepository) {
 
         return args -> {
 
