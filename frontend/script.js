@@ -1,4 +1,3 @@
-//A POST INNENTŐL VAN
 function createHibajegy(errorNote) {
   const hibaJegy = {
     id: errorNote.id,
@@ -23,50 +22,28 @@ function createHibajegy(errorNote) {
       return response.json();
     })
     .then((json) => {
-      const items = Array.isArray(json) ? json : [json];
-      const tableBody = document.getElementById("hibajegyek-lista");
-
-      items.forEach((item) => {
-        const tr = document.createElement("tr");
-        const list = [
-          item.id,
-          item.location,
-          item.description,
-          item.category,
-          item.state
-        ];
-
-        let stateTd = null;
-
-        list.forEach((value, index) => {
-          const td = document.createElement("td");
-          td.textContent = value ?? "";
-          tr.appendChild(td);
-
-          if (index === 4) {
-            stateTd = td;
-          }
-        });
-
-        const gomb = document.createElement("button");
-        gomb.textContent = "Következő állapot";
-
-        gomb.addEventListener("click", () => {
-          const aktualis = item.state ?? item.allapot;
-          const kovetkezo = kovetkezoAllapot(aktualis);
-          patchHibajegyAllapot(item.id, kovetkezo, item, stateTd);
-        });
-
-        const gombTd = document.createElement("td");
-        gombTd.appendChild(gomb);
-        tr.appendChild(gombTd);
-
-        tableBody.appendChild(tr);
-      });
-
       console.log("Sikeres mentés:", json);
+      window.location.href = "index.html";
     })
     .catch((err) => {
-      console.error("Hiba:", err);
+      console.error("POST hiba:", err);
     });
 }
+
+window.addEventListener("DOMContentLoaded", () => {
+  const bekuldesGomb = document.getElementById("bekuldes-gomb");
+  if (!bekuldesGomb) return;
+
+  bekuldesGomb.addEventListener("click", (event) => {
+    event.preventDefault();
+
+    const errorNote = {
+      location: document.getElementById("location-input").value,
+      category: document.getElementById("category-select").value,
+      description: document.getElementById("description-textarea").value,
+      state: "UJ"
+    };
+
+    createHibajegy(errorNote);
+  });
+});
