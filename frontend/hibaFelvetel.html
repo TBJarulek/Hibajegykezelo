@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Új hiba felvétele – Iskolai Informatikai Hibajegykezelő</title>
     <link rel="stylesheet" href="style.css">
+    <script src="./script.js" defer></script>
 </head>
 <body>
     <header>
@@ -22,7 +23,7 @@
 
         <section class="panel form-panel">
             <div class="panel-header">
-                <h2>Új hibajegy rögzítése</h2>
+                <h2 id="hibajegyRecordH2">Új hibajegy rögzítése</h2>
             </div>
 
             <form id="hibajegy-urlap">
@@ -42,13 +43,13 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="leiras">Hiba részletes leírása (10–200 karakter) *</label>
-                    <textarea id="leiras" name="leiras" rows="4" placeholder="Írd le röviden, mi a probléma..." required></textarea>
+                    <label for="leiras">Hiba részletes leírása (10-200 karakter) *</label>
+                    <textarea id="leiras" name="leiras" rows="4" placeholder="Írd le röviden, mi a probléma..." required ></textarea>
                 </div>
 
                 <div class="form-actions">
                     <a href="index.html" class="btn btn-secondary">Vissza a listához</a>
-                    <button type="submit" class="btn btn-primary">Hibajegy beküldése</button>
+                    <button type="submit" class="btn btn-primary" onclick="createHibajegy()">Hibajegy beküldése</button>
                 </div>
             </form>
         </section>
