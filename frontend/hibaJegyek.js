@@ -1,43 +1,42 @@
 //PATCH INNEN
-const ALLAPOT_SORREND = ["UJ", "FOLYAMATBAN", "LEZART"];
+//const ALLAPOT_SORREND = ["UJ", "FOLYAMATBAN", "MEGOLDVA"];
 
-function kovetkezoAllapot(jelenlegiAllapot) {
-    const index = ALLAPOT_SORREND.indexOf(jelenlegiAllapot);
-    if (index === -1 || index === ALLAPOT_SORREND.length - 1) {
-        return ALLAPOT_SORREND[0];
-    }
-    return ALLAPOT_SORREND[index + 1];
-}
+function patchHibajegyAllapot(id) {
 
-function patchHibajegyAllapot(id, allapot, item, stateTd) {
+  const selectedRow = document.getElementById(`${id}`);
+  const currentState = selectedRow.children[4].textContent.trim();
+
+  if (currentState !== "MEGOLDVA") {
+
     fetch(`http://localhost:8080/api/hibajegyek/${id}/allapot`, {
-        method: "PATCH",
-        headers: {
-            "Accept": "application/json",
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ allapot })
+      method: "PATCH",
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      }
     })
-        .then((response) => {
-            if (!response.ok) {
-                throw new Error(`HTTP hiba: ${response.status}`);
-            }
-            return response.json();
-        })
-        .then((modositottHibajegy) => {
-            const ujErtek = modositottHibajegy.allapot ?? modositottHibajegy.state ?? allapot;
-            if (item) {
-                item.state = ujErtek;
-                item.allapot = ujErtek;
-            }
-            if (stateTd) {
-                stateTd.textContent = ujErtek;
-            }
-            console.log("Módosított hibajegy:", modositottHibajegy);
-        })
-        .catch((err) => {
-            console.error("PATCH hiba:", err);
-        });
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP hiba: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((response) => {
+
+        selectedRow.children[4].textContent = response.state;
+
+      })
+      .catch((err) => {
+        console.error("PATCH hiba:", err);
+      });
+
+  } else {
+
+    alert(`"${id}" azonosítójú hiba már megoldódott!`)
+
+  }
+
+
 }
 
 
@@ -63,14 +62,30 @@ window.onload = (event) => {
         ];
 
         const tr = document.createElement("tr");
+        tr.id = list[0];
 
         tr.append(
           ...list.map((e) => {
             const td = document.createElement("td");
+
             td.textContent = e;
             return td;
           })
         );
+
+        const td = document.createElement("td");
+        const button = document.createElement("button");
+
+        button.id = `btn-${list[0]}`;
+        button.textContent = "Következő állapot";
+        button.classList.add("btn", "btn-primary");
+
+        button.addEventListener("click", () => {
+          patchHibajegyAllapot(list[0]);
+        });
+
+        td.append(button);
+        tr.append(td);
 
         tableBody.appendChild(tr);
       });

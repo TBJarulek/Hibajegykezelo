@@ -31,19 +31,26 @@ function createHibajegy(errorNote) {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
-  const bekuldesGomb = document.getElementById("bekuldes-gomb");
-  if (!bekuldesGomb) return;
+  const form = document.getElementById("hibajegy-urlap");
+  if (!form) return;
 
-  bekuldesGomb.addEventListener("click", (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const errorNote = {
-      location: document.getElementById("location-input").value,
-      category: document.getElementById("category-select").value,
-      description: document.getElementById("description-textarea").value,
-      state: "UJ"
-    };
+    const location = document.getElementById("location-input").value.trim();
+    const category = document.getElementById("category-select").value;
+    const description = document.getElementById("description-textarea").value.trim();
 
-    createHibajegy(errorNote);
+    if (!location || !description) {
+      alert("Minden mező kitöltése kötelező!");
+      return;
+    }
+
+    createHibajegy({
+      location,
+      category,
+      description,
+      state: "UJ"
+    });
   });
 });
