@@ -40,7 +40,7 @@ public class ErrorNoteService {
                 createErrorNoteRequest.location(),
                 createErrorNoteRequest.description(),
                 createErrorNoteRequest.category(),
-                new State("ÚJ"))
+                new State("UJ"))
         );
 
     }
@@ -50,7 +50,7 @@ public class ErrorNoteService {
         ErrorNote errorNote = this.errorNoteRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "ErrorNote not found with id: " + id)); //Handling non-existing id exception
 
-        if (errorNote.getState().getName().equals("ÚJ")) {
+        if (errorNote.getState().getName().equals("UJ")) {
 
             errorNote.setState(new State("FOLYAMATBAN"));
 

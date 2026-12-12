@@ -16,7 +16,7 @@ public class StateConfiguration {
 
             if (stateRepository.count() == 0) {
 
-                stateRepository.save(new State("ÚJ"));
+                stateRepository.save(new State("UJ"));
                 stateRepository.save(new State("FOLYAMATBAN"));
                 stateRepository.save(new State("MEGOLDVA"));
 

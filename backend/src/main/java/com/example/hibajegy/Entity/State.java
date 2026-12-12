@@ -1,5 +1,6 @@
 package com.example.hibajegy.Entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
@@ -13,10 +14,14 @@ public class State {
     private String name;
 
     @OneToMany(mappedBy = "state")
+    @JsonIgnore
     List<ErrorNote> errorNotes;
 
     public State(String name) {
         this.name = name;
+    }
+
+    public State() {
     }
 
     public String getName() {
