@@ -25,6 +25,16 @@ function patchHibajegyAllapot(id) {
 
         selectedRow.children[4].textContent = response.state.name;
 
+        errorNotes.forEach((errorNote) => {
+
+          if(errorNote.id === id) {
+
+            errorNote.state.name = response.state.name;
+
+          }
+
+        });
+
       })
       .catch((err) => {
         console.error("PATCH hiba:", err);

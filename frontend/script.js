@@ -81,13 +81,21 @@ window.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    createHibajegy({
-      location,
-      category,
-      description,
-      state: "UJ"
-    });
+    if (description.length < 10 || description.length > 200) {
 
-    window.location.href = "index.html";
+      alert("A hiba leírásának 10-200 karakter között kell lennie!");
+
+    } else {
+
+      createHibajegy({
+        location,
+        category,
+        description,
+        state: "UJ"
+      });
+
+      window.location.href = "index.html";
+
+    }
   });
 });
