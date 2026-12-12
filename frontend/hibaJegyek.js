@@ -23,7 +23,7 @@ function patchHibajegyAllapot(id) {
       })
       .then((response) => {
 
-        selectedRow.children[4].textContent = response.state;
+        selectedRow.children[4].textContent = response.state.name;
 
       })
       .catch((err) => {
@@ -39,6 +39,7 @@ function patchHibajegyAllapot(id) {
 
 }
 
+let errorNotes = [];
 
 // GET INNENTŐL KEZDŐDIK
 window.onload = (event) => {
@@ -53,12 +54,15 @@ window.onload = (event) => {
       const tableBody = document.getElementById("hibajegyek-lista");
 
       responseArray.forEach((errorNote) => {
+
+        errorNotes.push(errorNote);
+
         let list = [
           errorNote.id,
           errorNote.location,
           errorNote.description,
-          errorNote.category,
-          errorNote.state
+          errorNote.category.name,
+          errorNote.state.name
         ];
 
         const tr = document.createElement("tr");
@@ -91,8 +95,64 @@ window.onload = (event) => {
       });
 
       console.log(responseArray);
+      console.log(errorNotes);
     })
     .catch((err) => {
       console.error("Hiba:", err);
     });
 };
+
+function filterErrorNotes() {
+
+  let filteredList = [];
+
+  const selected = document.getElementById("allapot-szuro").value;
+
+  selected === "OSSZES" ? filteredList = errorNotes : filteredList = errorNotes.filter((object) => object.state.name === selected);
+
+  const tableBody = document.getElementById("hibajegyek-lista");
+  tableBody.innerHTML = null;
+
+  console.log(filteredList);
+
+  filteredList.forEach((errorNote) => {
+
+    let list = [
+      errorNote.id,
+      errorNote.location,
+      errorNote.description,
+      errorNote.category.name,
+      errorNote.state.name
+    ];
+
+    const tr = document.createElement("tr");
+    tr.id = list[0];
+
+    tr.append(
+      ...list.map((e) => {
+        const td = document.createElement("td");
+
+        td.textContent = e;
+        return td;
+      })
+    );
+
+    const td = document.createElement("td");
+    const button = document.createElement("button");
+
+    button.id = `btn-${list[0]}`;
+    button.textContent = "Következő állapot";
+    button.classList.add("btn", "btn-primary");
+
+    button.addEventListener("click", () => {
+      patchHibajegyAllapot(list[0]);
+    });
+
+    td.append(button);
+    tr.append(td);
+
+    tableBody.appendChild(tr);
+
+  });
+
+}

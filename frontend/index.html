@@ -29,7 +29,7 @@
                 <h2>Bejelentett hibajegyek</h2>
                 <div class="filter-box">
                     <label for="allapot-szuro">Állapot:</label>
-                    <select id="allapot-szuro">
+                    <select id="allapot-szuro" onchange="filterErrorNotes()">
                         <option value="OSSZES">Összes</option>
                         <option value="UJ">UJ</option>
                         <option value="FOLYAMATBAN">FOLYAMATBAN</option>
@@ -48,7 +48,6 @@
                             <th>Leírás</th>
                             <th>Állapot</th>
                             <th>Művelet</th>
-                            <th>Következő állapot</th>
                         </tr>
                     </thead>
                     <tbody id="hibajegyek-lista"></tbody>

@@ -1,10 +1,8 @@
 function createHibajegy(errorNote) {
   const hibaJegy = {
-    id: errorNote.id,
     location: errorNote.location,
     description: errorNote.description,
-    category: errorNote.category,
-    state: errorNote.state
+    category: { name: errorNote.category }
   };
 
   fetch("http://localhost:8080/api/hibajegyek", {
@@ -23,7 +21,44 @@ function createHibajegy(errorNote) {
     })
     .then((json) => {
       console.log("Sikeres mentés:", json);
-      window.location.href = "index.html";
+
+      const tableBody = document.getElementById("hibajegyek-lista");
+
+      let list = [
+        json.id,
+        json.location,
+        json.description,
+        json.category.name,
+        json.state.name
+      ];
+
+      const tr = document.createElement("tr");
+      tr.id = list[0];
+
+      tr.append(
+        ...list.map((e) => {
+          const td = document.createElement("td");
+
+          td.textContent = e;
+          return td;
+        })
+      );
+
+      const td = document.createElement("td");
+      const button = document.createElement("button");
+
+      button.id = `btn-${list[0]}`;
+      button.textContent = "Következő állapot";
+      button.classList.add("btn", "btn-primary");
+
+      button.addEventListener("click", () => {
+        patchHibajegyAllapot(list[0]);
+      });
+
+      td.append(button);
+      tr.append(td);
+
+      tableBody.appendChild(tr);
     })
     .catch((err) => {
       console.error("POST hiba:", err);
@@ -52,5 +87,7 @@ window.addEventListener("DOMContentLoaded", () => {
       description,
       state: "UJ"
     });
+
+    window.location.href = "index.html";
   });
 });
